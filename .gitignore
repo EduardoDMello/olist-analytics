@@ -221,3 +221,21 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local environment
+.venv/
+.env
+
+# Raw data and local database
+data/
+*.duckdb
+*.duckdb.wal
+
+# dbt generated files
+target/
+dbt_packages/
+logs/
+profiles.yml
+
+# IDE
+.vscode/
