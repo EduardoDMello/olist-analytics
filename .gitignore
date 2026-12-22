@@ -239,3 +239,6 @@ profiles.yml
 
 # IDE
 .vscode/
+
+# dbt local user state
+.user.yml
