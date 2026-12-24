@@ -58,3 +58,17 @@ Pandas + DuckDB: 0.721s.
 Direct DuckDB ingestion was selected for its performance,
 simpler architecture and convenient type inference.
 Results are specific to this in-memory benchmark.
+
+## Session 2 — Staging and data quality
+
+- Staging models preserve source grain and standardize data types.
+- Views were selected because staging transformations are lightweight
+  and do not require persistent copies of the results.
+- The category translation seed is referenced using ref().
+  A LEFT JOIN preserves products without a translation.
+- Generic tests validate keys, accepted values and relationships.
+- The not_defined payment type was accepted because the three observed
+  records refer to canceled orders with zero payment value.
+- Delivered orders without delivery timestamps generate a warning.
+  This known source inconsistency must be considered when calculating
+  delivery performance metrics.
